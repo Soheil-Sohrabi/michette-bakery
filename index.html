@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michette — French bakery in Kenilworth · sourdough, pastries &amp; coffee</title>
+<meta name="description" content="Michette is a small French bakery on Warwick Road, Kenilworth. Sourdough, croissants and cannelés baked every morning. Pre-order online and collect.">
+<meta name="theme-color" content="#fff7e1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.9/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.14.9/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+<link rel="canonical" href="https://michette-bakery-soheil.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michette Bakery">
+<meta property="og:title" content="Michette Bakery | Website by Soheil Sohrabi">
+<meta property="og:description" content="French bakery site built with Alpine.js, with pre-order for collection.">
+<meta property="og:url" content="https://michette-bakery-soheil.netlify.app/">
+<meta property="og:image" content="https://soheilsohrabi.com/assets/og/michette-bakery.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michette Bakery website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Michette Bakery | Website by Soheil Sohrabi">
+<meta name="twitter:description" content="French bakery site built with Alpine.js, with pre-order for collection.">
+<meta name="twitter:image" content="https://soheilsohrabi.com/assets/og/michette-bakery.jpg">
+</head>
+<body x-data>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<header class="nav" :class="{ scrolled: $store.ui.scrolled }" @scroll.window="$store.ui.scrolled = scrollY > 20">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="Michette home"><span class="logo-m">M</span>Michette</a>
+    <nav aria-label="Main">
+      <ul class="links" :class="{ open: $store.ui.nav }">
+        <li><a href="#menu" @click="$store.ui.nav=false">Menu</a></li>
+        <li><a href="#story" @click="$store.ui.nav=false">Our story</a></li>
+        <li><a href="#visit" @click="$store.ui.nav=false">Visit</a></li>
+        <li><a href="#faq" @click="$store.ui.nav=false">FAQ</a></li>
+      </ul>
+    </nav>
+    <button class="bag-btn" @click="$store.bag.open=true" aria-label="Open your pre-order">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Pre-order</span><b x-show="$store.bag.count" x-text="$store.bag.count" x-cloak></b>
+    </button>
+    <button class="burger" @click="$store.ui.nav=!$store.ui.nav" :aria-expanded="$store.ui.nav" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy enter">
+        <p class="status" x-data="openNow" :class="open ? 'on' : 'off'"><i></i><span x-text="label"></span></p>
+        <h1>Sourdough, pastries and good mornings in Kenilworth</h1>
+        <p class="lead">A small French bakery on Warwick Road. Everything is laminated, shaped and baked on site from 4am, and most of it is gone by two.</p>
+        <div class="ctas">
+          <a href="#menu" class="btn">Pre-order for collection</a>
+          <a href="#visit" class="btn ghost">Opening hours</a>
+        </div>
+      </div>
+      <div class="hero-pics enter d2">
+        <img class="hp1" src="img/caneles.webp" alt="Seven caramelised cannelés on a pale plate" width="1476" height="700" fetchpriority="high">
+        <img class="hp2" src="img/croissant-berry.webp" alt="A red and gold striped berry croissant beside a vase of roses" width="640" height="700">
+        <div class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#c">SOURDOUGH · PASTRIES · COFFEE · </textPath></text></svg><span>M</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Quick facts">
+    <div class="wrap strip-in">
+      <p><b>4am</b> first bake</p>
+      <p><b>72 h</b> sourdough ferment</p>
+      <p><b>27</b> layers in every croissant</p>
+      <p><b>Tue–Sun</b> Warwick Road</p>
+    </div>
+  </section>
+
+  <section id="menu" class="menu" x-data="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Today’s counter</h2>
+        <p>Add what you want, pick a collection time, and we keep it aside for you.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter the menu">
+        <template x-for="c in cats" :key="c.id">
+          <button @click="cat=c.id" :aria-pressed="cat===c.id" x-text="c.label"></button>
+        </template>
+      </div>
+      <ul class="grid">
+        <template x-for="p in shown" :key="p.id">
+          <li class="card">
+            <div class="pic"><img :src="'img/'+p.img+'.webp'" :alt="p.alt" loading="lazy" width="600" height="600"></div>
+            <div class="card-b">
+              <h3 x-text="p.name"></h3>
+              <p class="desc" x-text="p.desc"></p>
+              <div class="row">
+                <span class="price" x-text="'£'+p.price.toFixed(2)"></span>
+                <div class="qty" x-show="$store.bag.qty(p.id)">
+                  <button @click="$store.bag.add(p.id,-1)" :aria-label="'Remove one '+p.name">−</button>
+                  <span x-text="$store.bag.qty(p.id)" aria-live="polite"></span>
+                  <button @click="$store.bag.add(p.id,1)" :aria-label="'Add one more '+p.name">+</button>
+                </div>
+                <button class="add" x-show="!$store.bag.qty(p.id)" @click="$store.bag.add(p.id,1)" :aria-label="'Add '+p.name">Add</button>
+              </div>
+            </div>
+          </li>
+        </template>
+      </ul>
+    </div>
+  </section>
+
+  <section id="story" class="story">
+    <div class="wrap story-in">
+      <div class="story-pics">
+        <img src="img/baker.webp" alt="Our head baker smiling with a sandwich on a dark plate" loading="lazy" width="679" height="700">
+        <img src="img/door.webp" alt="Our co-founder waving from the bakery’s open door" loading="lazy" width="525" height="700">
+      </div>
+      <div class="story-copy">
+        <h2>Two bakers, one oven and a stubborn starter</h2>
+        <p>Michette began in 2019 as a Saturday stall with forty croissants. The starter we still feed every night came from a bakery in Lyon, carried home in a jam jar.</p>
+        <p>Our flour is stone-milled in Warwickshire, the butter is French and cultured, and the eggs come from a farm six miles away. We bake in small batches through the morning, so the 11am croissant is as fresh as the 8am one.</p>
+        <ul class="ticks">
+          <li>Stone-milled Warwickshire flour</li>
+          <li>Cultured French butter</li>
+          <li>Leftovers go to the Kenilworth food bank</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall" aria-label="From the bakery">
+    <div class="wrap">
+      <h2 class="big">Baked this morning on Warwick Road</h2>
+      <div class="wall-grid">
+        <img class="w1" src="img/swirls.webp" alt="Sugared morning swirls cooling on a wire rack" loading="lazy">
+        <img class="w2" src="img/heart.webp" alt="A heart-shaped loaf held in both hands" loading="lazy">
+        <img class="w3" src="img/canele-cut.webp" alt="A cannelé cut open to show its custard centre" loading="lazy">
+        <img class="w4" src="img/baguette-pair.webp" alt="Two dark-baked baguettes against a white wall" loading="lazy">
+        <img class="w5" src="img/choc-buns.webp" alt="Three pains au chocolat stacked on a plate" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit" x-data="openNow">
+    <div class="wrap visit-in">
+      <div>
+        <h2>Visit the bakery</h2>
+        <p class="addr">Warwick Road, Kenilworth</p>
+        <p class="status big-status" :class="open ? 'on' : 'off'"><i></i><span x-text="label"></span></p>
+        <table class="hours">
+          <caption class="sr">Opening hours</caption>
+          <tbody>
+            <template x-for="(h,i) in hours" :key="i">
+              <tr :class="{ today: i===today }"><th x-text="h.d"></th><td x-text="h.t"></td></tr>
+            </template>
+          </tbody>
+        </table>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Warwick+Road+Kenilworth" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <img src="img/breads.webp" alt="Seeded loaves, a sliced rye and two rolls with an ear of wheat" loading="lazy" class="visit-pic">
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap faq-in">
+      <h2>Questions we hear at the counter</h2>
+      <div x-data="{ q: 0 }" class="acc">
+        <template x-for="(f,i) in $store.faq" :key="i">
+          <div class="qa" :class="{ on: q===i }">
+            <h3><button @click="q = q===i ? -1 : i" :aria-expanded="q===i" x-text="f.q"></button></h3>
+            <div x-show="q===i" x-collapse.duration.250ms><p x-text="f.a"></p></div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a href="#top" class="logo light"><span class="logo-m">M</span>Michette</a>
+      <p>Warwick Road, Kenilworth · hello@michette.example</p>
+    </div>
+    <p class="credit">Design based on “Bakery Website | Landing Page” by eWebWorld, <a href="https://www.figma.com/community/file/1463875634697880170" target="_blank" rel="noopener">Figma Community</a>, CC BY 4.0. Built by <a href="https://soheilsohrabi.com" target="_blank" rel="noopener">Soheil Sohrabi</a>.</p>
+  </div>
+</footer>
+
+<!-- pre-order drawer -->
+<div class="scrim" x-show="$store.bag.open" x-transition.opacity @click="$store.bag.open=false" x-cloak></div>
+<aside class="drawer" x-show="$store.bag.open" x-transition:enter="dr-t" x-transition:enter-start="dr-off" x-transition:leave="dr-t" x-transition:leave-end="dr-off" x-cloak
+  role="dialog" aria-modal="true" aria-labelledby="bag-t" @keydown.escape.window="$store.bag.open=false" x-trap.noscroll="$store.bag.open" x-data="checkout">
+  <div class="dr-head">
+    <h2 id="bag-t" x-text="done ? 'See you soon' : 'Your pre-order'"></h2>
+    <button class="x" @click="$store.bag.open=false" aria-label="Close">×</button>
+  </div>
+
+  <template x-if="done">
+    <div class="done">
+      <p>Order <b x-text="done.ref"></b> is set aside for <b x-text="done.when"></b>.</p>
+      <p class="hint">Demo site: the order is saved in this browser only, nothing is charged.</p>
+      <button class="btn" @click="done=null; $store.bag.open=false">Back to the menu</button>
+    </div>
+  </template>
+
+  <template x-if="!done">
+    <div class="dr-body">
+      <p class="empty" x-show="!$store.bag.count">Nothing here yet. Add a croissant or two from the counter.</p>
+      <ul class="lines" x-show="$store.bag.count">
+        <template x-for="l in $store.bag.lines" :key="l.id">
+          <li>
+            <img :src="'img/'+l.img+'.webp'" alt="">
+            <span><b x-text="l.name"></b><small x-text="'£'+l.price.toFixed(2)+' each'"></small></span>
+            <div class="qty sm">
+              <button @click="$store.bag.add(l.id,-1)" :aria-label="'Remove one '+l.name">−</button>
+              <span x-text="l.q"></span>
+              <button @click="$store.bag.add(l.id,1)" :aria-label="'Add one '+l.name">+</button>
+            </div>
+          </li>
+        </template>
+      </ul>
+      <form x-show="$store.bag.count" @submit.prevent="submit" novalidate class="form">
+        <p class="total">Total <b x-text="'£'+$store.bag.total.toFixed(2)"></b></p>
+        <label>Name <input x-model.trim="f.name" autocomplete="name" required></label>
+        <label>Email <input type="email" x-model.trim="f.email" autocomplete="email" required></label>
+        <div class="two">
+          <label>Collection day <input type="date" x-model="f.date" :min="minDate" required></label>
+          <label>Time
+            <select x-model="f.time" required>
+              <template x-for="s in slots" :key="s"><option :value="s" x-text="s"></option></template>
+            </select>
+          </label>
+        </div>
+        <label>Notes <textarea x-model="f.notes" rows="2" placeholder="Birthday candle, sliced loaf…"></textarea></label>
+        <p class="err" x-show="err" x-text="err" role="alert"></p>
+        <button class="btn wide">Reserve for collection</button>
+        <p class="hint">Pay at the counter when you collect.</p>
+      </form>
+    </div>
+  </template>
+</aside>
+<div class="toast" x-show="$store.ui.toast" x-transition x-text="$store.ui.toast" role="status" x-cloak></div>
+</body>
+</html>
