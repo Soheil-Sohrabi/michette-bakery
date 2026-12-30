@@ -40,6 +40,10 @@ npx serve .
 | `index.html` | the page |
 | `style.css` | styles |
 
+## Design credit
+
+Design: [Bakery Website | Landing Page](https://www.figma.com/community/file/1463875634697880170) by **eWebWorld**, from Figma Community, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed and turned into a working site in code.
+
 ## Author
 
 Soheil Sohrabi, web designer and developer in Coventry, UK: [soheilsohrabi.com](https://soheilsohrabi.com)
